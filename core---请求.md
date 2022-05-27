@@ -1,12 +1,17 @@
-Core里面直接引入了RxHttp作为网络请求
+>
+>Core里面直接引入了RxHttp作为网络请求
+>
 
-1. 引入RxHttp注解
-
+<details open>
+  <summary> 1. 引入RxHttp注解</summary>
+  
 ```gradle
 kapt "com.github.liujingxing.rxhttp:rxhttp-compiler:$rxhttpVersion"
 ```
+</details>
 
-2. 实体继承IReponse<T>
+<details open>
+  <summary>2. 实体继承IReponse<T></summary>
 
 ```kotlin
 data class Response<T>(
@@ -24,8 +29,11 @@ data class Response<T>(
     override fun getCode(): Int = errorCode
 }
 ```
+</details>
 
-3. 添加解析器
+
+<details>
+  <summary>3. 添加解析器 </summary>
 
 ```kotlin
 @Parser(name = "Response")
@@ -56,10 +64,12 @@ open class ResponseParse<T> : TypeParser<IResponse<T>> {
 
 }
 ```
+**写完后build一下!!!!**
+</details>
 
-**写完后build一下**。
 
-4. 仓库里添加请求
+<details>
+  <summary>4. 仓库里添加请求 </summary>
 
 ```kotlin
     /**
@@ -71,8 +81,10 @@ open class ResponseParse<T> : TypeParser<IResponse<T>> {
             .toResponse<User>()
     }
 ```
+</details>
 
-5. 编写Request
+<details>
+  <summary>5. 编写Request </summary>
 
 ```kotlin
 class UserRequest:BaseRequest<User>() {
@@ -82,10 +94,11 @@ class UserRequest:BaseRequest<User>() {
     }
 
 }
-
 ```
+</details>
 
-6. 将请求放在需要的ViewModel里
+<details>
+  <summary>6. 将请求放在需要的ViewModel里</summary>
 
 ```kotlin
 class UserViewModel : BaseViewModel() {
@@ -99,10 +112,12 @@ class UserViewModel : BaseViewModel() {
     }
 
 }
-
 ```
+</details>
 
-7. UI里请求和获取
+<details>
+  <summary>7. UI里请求和获取 </summary>
+
 ```kotlin
 class UserFragment:BaseCoreFragment<UserViewModel,FragmentUserBinding>(){
 
@@ -127,8 +142,8 @@ class UserFragment:BaseCoreFragment<UserViewModel,FragmentUserBinding>(){
     }
 
 }
-
 ```
+</details>
 
 
 
